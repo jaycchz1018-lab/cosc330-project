@@ -1,0 +1,22 @@
+[Unit]
+Description=COSC330 Interactive Math Menu Backend
+
+[Service]
+Type=simple
+DynamicUser=yes
+WorkingDirectory=/opt/cosc330-project
+ExecStart=/opt/cosc330-project/.venv/bin/python /opt/cosc330-project/part2-systemd/service_app.py
+EnvironmentFile=/etc/cosc330-project/neo4j.env
+RuntimeDirectory=cosc330-menu
+RuntimeDirectoryMode=0755
+StandardOutput=journal
+StandardError=journal
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
